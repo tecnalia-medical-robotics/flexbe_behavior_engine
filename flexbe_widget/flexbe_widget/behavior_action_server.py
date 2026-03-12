@@ -195,7 +195,6 @@ class BehaviorActionServer:
         self.clean_me()
         result = BehaviorExecution.Result()
         result.outcome = self.outcome
-        self.outcome = ''
         return result
 
     def _status_cb(self, msg):
@@ -230,8 +229,8 @@ class BehaviorActionServer:
                 self.outcome = 'preempted'
                 self.clean_me()
             else:
-                self._current_goal.succeed()
-                self.outcome = 'success'
+                self._current_goal.succeed(BehaviorExecution.Result(outcome=result))
+                self.outcome = result
                 self.clean_me()
         elif msg.code == BEStatus.FAILED:
             self._node.get_logger().error("Behavior execution failed in state '%s'!" % str(self._current_state))
