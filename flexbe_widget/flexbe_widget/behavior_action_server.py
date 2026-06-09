@@ -182,6 +182,7 @@ class BehaviorActionServer:
     def clean_me(self):
         """Clean up flags."""
         self.running = False
+        self._current_goal = None
         self._current_state = None
         self._behavior_started = False
         self._preempt_requested = False
@@ -198,6 +199,10 @@ class BehaviorActionServer:
         return result
 
     def _status_cb(self, msg):
+        if self._current_goal is None:
+            self._node.get_logger().warning('Got status of an unhandled goal. Ignoring.')
+            return
+
         if msg.code == BEStatus.ERROR:
             self._node.get_logger().error('Failed to run behavior! Check onboard terminal for further infos.')
             self._current_goal.abort()
