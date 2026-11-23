@@ -296,7 +296,7 @@ class BehaviorActionServer:
             else:
                 if self._has_active_goal():
                     self._current_goal.succeed()
-                self.outcome = 'success'
+                self.outcome = result
                 self.clean_me()
         elif msg.code == BEStatus.FAILED:
             self._node.get_logger().error("Behavior execution failed in state '%s'!" % str(self._current_state))
